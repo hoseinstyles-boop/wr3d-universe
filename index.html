@@ -233,8 +233,7 @@
 
       /* spoiler shot — small visual spoiler inside a match, kept compact */
       .spoiler-shot { margin: 12px 0 0; max-width: 236px; }
-      .spoiler-shot a { display: block; }
-      .spoiler-shot img {
+      .spoiler-shot img { display: block;
         width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
         border-radius: 8px; border: 1px solid var(--line);
       }
@@ -316,6 +315,12 @@
       .event-pick[data-event="night-of-champions"] .pick-cta { background: var(--gold); color: #141005; }
       .pick-hint { color: var(--muted-2); font-size: 14.5px; text-align: center; margin: 20px 0 0; }
       .event-page { margin-top: 38px; scroll-margin-top: 84px; }
+
+      /* ---------- show archive ---------- */
+      a.event-pick { text-decoration: none; }
+      .archive-soon { direction: ltr; text-align: center; padding: 30px 0 4px; }
+      .archive-soon img { height: 120px; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
+      .archive-soon-text { text-align: center; font-size: clamp(24px, 4.6vw, 34px); font-weight: 800; margin: 16px 0 0; }
       .event-logo-title.center { text-align: center; }
       .event-logo-title.center .event-logo { margin: 0 auto; }
 
@@ -559,11 +564,78 @@
       .tex-cta p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
       .tex-cta-btn {
         margin-inline-start: auto; display: inline-flex; align-items: center; gap: 9px;
-        background: var(--red); color: #fff; font-weight: 700; font-size: 15px;
+        background: var(--red); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
         padding: 12px 22px; border-radius: 10px; white-space: nowrap; transition: background .15s;
       }
-      .tex-cta:hover .tex-cta-btn { background: #f2172a; }
+      .tex-cta-btn:hover { background: #f2172a; }
       .tex-cta-btn svg { width: 17px; height: 17px; flex: none; }
+
+      /* ---------- show archive CTA — Raw red × SmackDown blue ---------- */
+      .tex-cta.archive-cta {
+        position: relative; isolation: isolate; overflow: hidden;
+        background:
+          radial-gradient(540px 240px at 100% 0%, rgba(225, 6, 26, .28), transparent 62%),
+          radial-gradient(540px 240px at 0% 100%, rgba(0, 102, 255, .30), transparent 62%),
+          linear-gradient(115deg, rgba(225, 6, 26, .13) 0%, rgba(20, 20, 23, 0) 38%, rgba(0, 102, 255, 0) 62%, rgba(0, 102, 255, .15) 100%),
+          var(--panel);
+        border-color: rgba(255, 255, 255, .16);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+      }
+      .tex-cta.archive-cta::before {
+        content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; z-index: 1;
+        background: linear-gradient(90deg, #006cff 0%, #006cff 22%, #7a1f5c 50%, #e1061a 78%, #e1061a 100%);
+      }
+      .tex-cta.archive-cta::after {
+        content: ""; position: absolute; inset: auto 0 0 0; height: 1px; z-index: 1; opacity: .75;
+        background: linear-gradient(90deg, rgba(225, 6, 26, 0), rgba(225, 6, 26, .45) 28%, rgba(0, 108, 255, .45) 72%, rgba(0, 108, 255, 0));
+      }
+      .tex-cta.archive-cta:hover {
+        border-color: rgba(255, 255, 255, .30);
+        box-shadow: 0 14px 38px rgba(0, 0, 0, .34), 0 8px 28px rgba(225, 6, 26, .14), 0 8px 28px rgba(0, 102, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .08);
+      }
+      .tex-cta.archive-cta .tex-cta-btn:focus-visible { outline: 2px solid #4da3ff; outline-offset: 3px; }
+      .tex-cta.archive-cta .cta-watermark {
+        position: absolute; z-index: 0; pointer-events: none;
+        width: auto; max-width: none; object-fit: contain;
+        opacity: .13; filter: saturate(.85);
+      }
+      .tex-cta.archive-cta .cta-watermark.wm-raw {
+        top: 2px; inset-inline-start: -4px; height: 104px;
+        transform: rotate(-4deg);
+      }
+      .tex-cta.archive-cta .cta-watermark.wm-sd {
+        bottom: 2px; inset-inline-end: -4px; height: 88px;
+        transform: rotate(3deg);
+      }
+      .tex-cta.archive-cta > div,
+      .tex-cta.archive-cta > .tex-cta-btn { position: relative; z-index: 2; }
+      @media (max-width: 560px) {
+        .tex-cta.archive-cta .cta-watermark { opacity: .10; }
+        .tex-cta.archive-cta .cta-watermark.wm-raw { height: 72px; }
+        .tex-cta.archive-cta .cta-watermark.wm-sd { height: 62px; }
+      }
+      .tex-cta.archive-cta .kick {
+        display: inline-flex; align-items: center; gap: 8px; color: #dbe6ff;
+      }
+      .tex-cta.archive-cta .kick::before,
+      .tex-cta.archive-cta .kick::after {
+        content: ""; width: 7px; height: 7px; border-radius: 999px; flex: none;
+      }
+      .tex-cta.archive-cta .kick::before { background: #0072ff; box-shadow: 0 0 10px rgba(0, 114, 255, .9); }
+      .tex-cta.archive-cta .kick::after { background: #e1061a; box-shadow: 0 0 10px rgba(225, 6, 26, .9); }
+      .tex-cta.archive-cta p { color: #b9bcc9; }
+      .tex-cta.archive-cta .tex-cta-btn {
+        background: linear-gradient(90deg, #e1061a 0%, #c10530 44%, #005fe6 56%, #0072ff 100%);
+        border: 1px solid rgba(255, 255, 255, .24);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .35), 0 6px 18px rgba(225, 6, 26, .22), 0 6px 18px rgba(0, 102, 255, .24);
+      }
+      .tex-cta.archive-cta .tex-cta-btn:hover {
+        background: linear-gradient(90deg, #f2172a 0%, #d10a3a 44%, #006bff 56%, #1a84ff 100%);
+        filter: brightness(1.07);
+      }
+      @media (max-width: 560px) {
+        .tex-cta.archive-cta .tex-cta-btn { margin-inline-start: 0; }
+      }
 
       /* ---------- asset loader guide banner (home) ---------- */
       .guide-banner {
@@ -588,10 +660,10 @@
       .guide-banner p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
       .guide-banner-btn {
         margin-inline-start: auto; display: inline-flex; align-items: center; gap: 9px;
-        background: var(--gold); color: #141005; font-weight: 800; font-size: 15.5px;
+        background: var(--gold); color: #141005; font-weight: 800; font-size: 15.5px; text-decoration: none;
         padding: 13px 24px; border-radius: 10px; white-space: nowrap; transition: background .15s;
       }
-      .guide-banner:hover .guide-banner-btn { background: #eab616; }
+      .guide-banner-btn:hover { background: #eab616; }
       .guide-banner-btn svg { width: 17px; height: 17px; flex: none; }
       @media (max-width: 560px) {
         .guide-banner-btn { margin-inline-start: 0; width: 100%; justify-content: center; }
@@ -717,6 +789,7 @@
         <nav class="nav">
           <a href="#news">اخبار</a>
           <a href="#results">نتایج رویداد ها</a>
+          <a href="#archive">آرشیو شوها</a>
           <a href="#rate">نمره به رویداد</a>
           <a href="#next-event">رویداد بعدی</a>
           <a href="#champions">قهرمانا</a>
@@ -763,7 +836,7 @@
       <p class="site-visits" id="siteVisits" hidden>بازدیدای سایت: <b id="siteVisitsNum"></b></p>
 
       <!-- ======= ASSET LOADER GUIDE BANNER ======= -->
-      <a class="guide-banner" href="#asset-loader">
+      <div class="guide-banner">
         <span class="g-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </span>
@@ -772,11 +845,11 @@
           <h2>چطور با Asset Loader کار کنیم؟</h2>
           <p>قدم‌به‌قدم به فارسی یاد می‌گیری چطور تکسچر، تایتان‌ترون و آهنگ ورودی رو به Wrestling Empire Legacy اضافه کنی — از ساختن پوشه‌ی ماد تا وقتی یه جای کار گیر کرد.</p>
         </div>
-        <span class="guide-banner-btn">
+        <a class="guide-banner-btn" href="#asset-loader">
           آموزشو ببین
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-        </span>
-      </a>
+        </a>
+      </div>
 
       <!-- ======= LEGACY 2 COUNTDOWN ======= -->
       <section id="legacy2-countdown">
@@ -800,17 +873,32 @@
       </section>
 
       <!-- ======= NEWS CTA (opens the separate news page via #news) ======= -->
-      <a class="tex-cta" href="#news">
+      <div class="tex-cta">
         <div>
           <div class="kick">Universe News</div>
           <h2>اخبار یونیورس</h2>
           <p>آخرین خبرا و اطلاعیه‌های یونیورس تو یه صفحه‌ی جدا — از شروع مسابقه‌های راهیابی چمبر تا مسابقه‌ی فیند و رندی.</p>
         </div>
-        <span class="tex-cta-btn">
+        <a class="tex-cta-btn" href="#news">
           خبرا رو ببین
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-        </span>
-      </a>
+        </a>
+      </div>
+
+      <!-- ======= SHOW ARCHIVE CTA (opens the separate archive page via #archive) ======= -->
+      <div class="tex-cta archive-cta">
+        <img class="cta-watermark wm-raw" src="assets/logo-raw.png" alt="" aria-hidden="true" />
+        <img class="cta-watermark wm-sd" src="assets/logo-smackdown.png" alt="" aria-hidden="true" />
+        <div>
+          <div class="kick">Show Archive</div>
+          <h2>آرشیو شوها</h2>
+          <p>آرشیو شوهای راو و اسمکداون یونیورس تو یه صفحه‌ی جدا — رو برندی که می‌خوای کلیک کن و آرشیوشو ببین.</p>
+        </div>
+        <a class="tex-cta-btn" href="#archive">
+          آرشیو رو ببین
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        </a>
+      </div>
 
       <!-- ======= RATE THE EVENT ======= -->
       <section id="rate">
@@ -1006,17 +1094,17 @@
       </section>
 
       <!-- ======= TEXTURES CTA ======= -->
-      <a class="tex-cta reveal" href="#textures">
+      <div class="tex-cta reveal">
         <div>
           <div class="kick">Texture Downloads</div>
           <h2>دانلود تکسچر</h2>
           <p>پک‌های تکسچر رو برای آپدیت کردن بازیت از اینجا دانلود کن.</p>
         </div>
-        <span class="tex-cta-btn">
+        <a class="tex-cta-btn" href="#textures">
           ببین و دانلود کن
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-        </span>
-      </a>
+        </a>
+      </div>
 
       <!-- ======= ABOUT / CHANNEL ======= -->
       <section id="about">
@@ -1126,9 +1214,7 @@
             <div class="result-note">برنده: <b>اوبا فمی</b></div>
             <div class="tags"><span class="tag">مسابقه تک‌نفره</span></div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-femi-sikoa.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-femi-sikoa.jpg" alt="Oba Femi standing tall in the SummerSlam ring after defeating Solo Sikoa, who is down on the mat" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-femi-sikoa.jpg" alt="Oba Femi standing tall in the SummerSlam ring after defeating Solo Sikoa, who is down on the mat" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1141,9 +1227,7 @@
               <span class="tag">کمربندو نگه داشت</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-mcintyre-cole.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-mcintyre-cole.jpg" alt="Drew McIntyre holding the Intercontinental Championship in the SummerSlam ring after defeating Adam Cole" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-mcintyre-cole.jpg" alt="Drew McIntyre holding the Intercontinental Championship in the SummerSlam ring after defeating Adam Cole" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1156,9 +1240,7 @@
               <span class="tag">دخالت رندی اورتن</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-punk-gunther.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-punk-gunther.jpg" alt="CM Punk standing in the SummerSlam ring next to a downed Gunther after winning their Hardcore Match" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-punk-gunther.jpg" alt="CM Punk standing in the SummerSlam ring next to a downed Gunther after winning their Hardcore Match" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1172,9 +1254,7 @@
               <span class="tag">کمربندو نگه داشت</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-balor-rhodes.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-balor-rhodes.jpg" alt="Finn Bálor holding the World Heavyweight Championship in the SummerSlam ring after defeating Cody Rhodes" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-balor-rhodes.jpg" alt="Finn Bálor holding the World Heavyweight Championship in the SummerSlam ring after defeating Cody Rhodes" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1194,9 +1274,7 @@
               <span class="tag new">قهرمانای جدید</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-strowman-rowan.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-strowman-rowan.jpg" alt="Braun Strowman and Erik Rowan holding the Universe Tag Team Championships in the SummerSlam ring after defeating Jacob Fatu and Jimmy Uso" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-strowman-rowan.jpg" alt="Braun Strowman and Erik Rowan holding the Universe Tag Team Championships in the SummerSlam ring after defeating Jacob Fatu and Jimmy Uso" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1209,9 +1287,7 @@
               <span class="tag">کمربندو نگه داشت</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-lesnar-breakker.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-lesnar-breakker.jpg" alt="Brock Lesnar holding the Undisputed Championship in the SummerSlam ring after defeating Bron Breakker" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-lesnar-breakker.jpg" alt="Brock Lesnar holding the Undisputed Championship in the SummerSlam ring after defeating Bron Breakker" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1255,9 +1331,7 @@
               <span class="tag title">کمربند یونایتد استیتس</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-jey-uso-rollins.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-jey-uso-rollins.jpg" alt="جی اوسو با کمربند یونایتد استیتس در رینگ نایت آف چمپیونز بعد از شکست ست رولینز" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-jey-uso-rollins.jpg" alt="جی اوسو با کمربند یونایتد استیتس در رینگ نایت آف چمپیونز بعد از شکست ست رولینز" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1278,9 +1352,7 @@
               <span class="tag title">کمربند اینترکانتینتال</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-mcintyre-zayn.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-mcintyre-zayn.jpg" alt="درو مک‌اینتایر با کمربند اینترکانتینتال در رینگ نایت آف چمپیونز و سمی زین روی زمین" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-mcintyre-zayn.jpg" alt="درو مک‌اینتایر با کمربند اینترکانتینتال در رینگ نایت آف چمپیونز و سمی زین روی زمین" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1292,9 +1364,7 @@
               <span class="tag title">کمربند سنگین وزن</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-balor-lashley.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-balor-lashley.jpg" alt="فین بالور با کمربند سنگین وزن در رینگ نایت آف چمپیونز و بابی لشلی روی زمین" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-balor-lashley.jpg" alt="فین بالور با کمربند سنگین وزن در رینگ نایت آف چمپیونز و بابی لشلی روی زمین" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1307,9 +1377,7 @@
               <span class="tag stip">تیبلز مچ</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-lesnar-styles.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-lesnar-styles.jpg" alt="براک لزنر با کمربند اندسپیوتد در رینگ نایت آف چمپیونز و ای‌جی استایلز روی میز شکسته" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-lesnar-styles.jpg" alt="براک لزنر با کمربند اندسپیوتد در رینگ نایت آف چمپیونز و ای‌جی استایلز روی میز شکسته" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1322,9 +1390,7 @@
               <span class="tag stip">نو دیسکوالیفیکیشن مچ</span>
             </div>
             <figure class="spoiler-shot">
-              <a href="assets/spoiler-orton-reigns.jpg" target="_blank" rel="noopener">
-                <img src="assets/spoiler-orton-reigns.jpg" alt="رندی اورتن با کمربند سوپرتایتل در رینگ نایت آف چمپیونز و رومن رینز روی زمین" loading="lazy" />
-              </a>
+              <img src="assets/spoiler-orton-reigns.jpg" alt="رندی اورتن با کمربند سوپرتایتل در رینگ نایت آف چمپیونز و رومن رینز روی زمین" loading="lazy" />
               <figcaption>عکس اسپویلر — آخر مسابقه</figcaption>
             </figure>
           </div>
@@ -1335,6 +1401,98 @@
           <a class="back-link" href="#top">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             برگرد صفحه‌ی اصلی
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======= SHOW ARCHIVE PAGE (separate view, opened via #archive) ======= -->
+    <main class="wrap" id="view-archive" hidden>
+      <section class="tex-page" id="archivePage">
+        <div class="page-head">
+          <a class="back-link" href="#top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            برگرد صفحه‌ی اصلی
+          </a>
+          <div class="kick">Show Archive</div>
+          <h1>آرشیو شوها</h1>
+          <p>رو برندی که می‌خوای کلیک کن و آرشیو شوهای اون رو ببین!</p>
+        </div>
+
+        <div class="event-picker" dir="ltr">
+          <a class="event-pick" href="#archive-raw">
+            <img src="assets/logo-raw.png" alt="RAW" />
+            <span class="pick-meta">
+              <span class="pick-status">Show Archive</span>
+              <span class="pick-cta">View Archive</span>
+            </span>
+          </a>
+          <a class="event-pick" href="#archive-smackdown">
+            <img src="assets/logo-smackdown.png" alt="SmackDown" />
+            <span class="pick-meta">
+              <span class="pick-status">Show Archive</span>
+              <span class="pick-cta">View Archive</span>
+            </span>
+          </a>
+        </div>
+        <p class="pick-hint">برای دیدن آرشیو، یکی از برندای بالا رو انتخاب کن.</p>
+
+        <div class="back-row">
+          <a class="back-link" href="#top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            برگرد صفحه‌ی اصلی
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======= RAW ARCHIVE PAGE (separate view, opened via #archive-raw) ======= -->
+    <main class="wrap" id="view-archive-raw" hidden>
+      <section class="tex-page" id="archiveRawPage">
+        <div class="page-head">
+          <a class="back-link" href="#archive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            برگرد به آرشیو شوها
+          </a>
+          <div class="kick">Raw Archive</div>
+          <h1>آرشیو راو</h1>
+        </div>
+
+        <div class="archive-soon">
+          <img src="assets/logo-raw.png" alt="RAW" />
+        </div>
+        <p class="archive-soon-text">آرشیو بزودی</p>
+
+        <div class="back-row">
+          <a class="back-link" href="#archive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            برگرد به آرشیو شوها
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======= SMACKDOWN ARCHIVE PAGE (separate view, opened via #archive-smackdown) ======= -->
+    <main class="wrap" id="view-archive-smackdown" hidden>
+      <section class="tex-page" id="archiveSmackdownPage">
+        <div class="page-head">
+          <a class="back-link" href="#archive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            برگرد به آرشیو شوها
+          </a>
+          <div class="kick">SmackDown Archive</div>
+          <h1>آرشیو اسمکداون</h1>
+        </div>
+
+        <div class="archive-soon">
+          <img src="assets/logo-smackdown.png" alt="SmackDown" />
+        </div>
+        <p class="archive-soon-text">آرشیو بزودی</p>
+
+        <div class="back-row">
+          <a class="back-link" href="#archive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            برگرد به آرشیو شوها
           </a>
         </div>
       </section>
@@ -1355,9 +1513,9 @@
 
         <div class="tex-grid">
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/demon-balor-texture-1.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/demon-balor-texture-1.jpg" alt="تکسچر ۱ دیمن فین بالور" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تکسچر ۱ — دیمن فین بالور</h3>
               <div class="meta">JPG · 682×1365 · 74 KB</div>
@@ -1369,9 +1527,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/demon-balor-texture-2.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/demon-balor-texture-2.jpg" alt="تکسچر ۲ دیمن فین بالور" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تکسچر ۲ — دیمن فین بالور</h3>
               <div class="meta">JPG · 682×1365 · 78 KB</div>
@@ -1383,9 +1541,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/demon-balor-texture-3.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/demon-balor-texture-3.jpg" alt="تکسچر ۳ دیمن فین بالور" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تکسچر ۳ — دیمن فین بالور</h3>
               <div class="meta">JPG · 2048×2048 · 167 KB</div>
@@ -1397,9 +1555,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/demon-balor-texture-4.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/demon-balor-texture-4.jpg" alt="تکسچر ۴ دیمن فین بالور" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تکسچر ۴ — دیمن فین بالور</h3>
               <div class="meta">JPG · 1441×720 · 134 KB</div>
@@ -1411,9 +1569,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/demon-balor-texture-5.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/demon-balor-texture-5.jpg" alt="تکسچر ۵ دیمن فین بالور" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تکسچر ۵ — دیمن فین بالور</h3>
               <div class="meta">JPG · 2048×2048 · 256 KB</div>
@@ -1429,11 +1587,11 @@
 
         <div class="tex-grid">
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/penta-mitb-texture-1.jpg" target="_blank" rel="noopener">
-              <img src="assets/penta-mitb-texture-1.jpg" alt="تکسچر ماسک پنتا — ورژن مانی این د بنک" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/penta-mitb-texture-1.jpg" alt="تکسچر mask پنتا — ورژن مانی این د بنک" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>ماسک — پنتا</h3>
+              <h3>mask — پنتا</h3>
               <div class="meta">JPG · 2048×2048 · 193 KB</div>
               <a class="btn-dl" href="assets/penta-mitb-texture-1.jpg" download="penta-mitb-texture-1.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1443,11 +1601,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/penta-mitb-texture-2.jpg" target="_blank" rel="noopener">
-              <img src="assets/penta-mitb-texture-2.jpg" alt="تکسچر بالاتنه پنتا — ورژن مانی این د بنک" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/penta-mitb-texture-2.jpg" alt="تکسچر body پنتا — ورژن مانی این د بنک" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>بالاتنه — پنتا</h3>
+              <h3>body — پنتا</h3>
               <div class="meta">JPG · 1800×900 · 246 KB</div>
               <a class="btn-dl" href="assets/penta-mitb-texture-2.jpg" download="penta-mitb-texture-2.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1457,11 +1615,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/penta-mitb-texture-3.jpg" target="_blank" rel="noopener">
-              <img src="assets/penta-mitb-texture-3.jpg" alt="تکسچر شلوار پنتا — ورژن مانی این د بنک" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/penta-mitb-texture-3.jpg" alt="تکسچر leg پنتا — ورژن مانی این د بنک" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>شلوار — پنتا</h3>
+              <h3>leg — پنتا</h3>
               <div class="meta">JPG · 2048×2048 · 398 KB</div>
               <a class="btn-dl" href="assets/penta-mitb-texture-3.jpg" download="penta-mitb-texture-3.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1471,11 +1629,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/penta-mitb-texture-4.jpg" target="_blank" rel="noopener">
-              <img src="assets/penta-mitb-texture-4.jpg" alt="تکسچر تاتو و پوست پنتا — ورژن مانی این د بنک" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/penta-mitb-texture-4.jpg" alt="تکسچر تاتو و body پنتا — ورژن مانی این د بنک" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>تاتو و پوست — پنتا</h3>
+              <h3>تاتو و body — پنتا</h3>
               <div class="meta">JPG · 900×1800 · 202 KB</div>
               <a class="btn-dl" href="assets/penta-mitb-texture-4.jpg" download="penta-mitb-texture-4.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1489,9 +1647,9 @@
 
         <div class="tex-grid">
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-1.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-1.jpg" alt="تکسچر گرافیک گروه بلادلاین با شعله و لوگوی THE BLOODLINE" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>گرافیک گروه — بلادلاین</h3>
               <div class="meta">JPG · 2048×1023 · 73 KB</div>
@@ -1503,9 +1661,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-2.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-2.jpg" alt="تکسچر ساعت مچی مشکی بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>ساعت مچی — بلادلاین</h3>
               <div class="meta">JPG · 720×1440 · 33 KB</div>
@@ -1517,9 +1675,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-3.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-3.jpg" alt="تکسچر تاتو قبیله‌ای ساموآیی با زنجیر طلا — بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تاتو قبیله‌ای — بلادلاین</h3>
               <div class="meta">JPG · 720×1440 · 96 KB</div>
@@ -1531,11 +1689,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-4.jpg" target="_blank" rel="noopener">
-              <img src="assets/bloodline-texture-4.jpg" alt="تکسچر شلوار مشکی با طرح قرمز و سفید — بلادلاین" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/bloodline-texture-4.jpg" alt="تکسچر leg مشکی با طرح قرمز و سفید — بلادلاین" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>شلوار — بلادلاین</h3>
+              <h3>leg — بلادلاین</h3>
               <div class="meta">JPG · 720×720 · 22 KB</div>
               <a class="btn-dl" href="assets/bloodline-texture-4.jpg" download="bloodline-texture-4.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1545,11 +1703,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-5.jpg" target="_blank" rel="noopener">
-              <img src="assets/bloodline-texture-5.jpg" alt="تکسچر شلوارک مشکی با سر گرگ سفید — بلادلاین" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/bloodline-texture-5.jpg" alt="تکسچر leg مشکی با سر گرگ سفید — بلادلاین" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>شلوارک گرگ سفید — بلادلاین</h3>
+              <h3>leg گرگ سفید — بلادلاین</h3>
               <div class="meta">JPG · 887×1774 · 57 KB</div>
               <a class="btn-dl" href="assets/bloodline-texture-5.jpg" download="bloodline-texture-5.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1559,9 +1717,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-6.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-6.jpg" alt="تکسچر ژاکت زیپ‌دار مشکی با سر گرگ قرمز — بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>ژاکت گرگ قرمز — بلادلاین</h3>
               <div class="meta">JPG · 1774×887 · 110 KB</div>
@@ -1573,11 +1731,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-7.jpg" target="_blank" rel="noopener">
-              <img src="assets/bloodline-texture-7.jpg" alt="تکسچر شلوارک مشکی با سر گرگ سفید، نسخه دوم — بلادلاین" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/bloodline-texture-7.jpg" alt="تکسچر leg مشکی با سر گرگ سفید، نسخه دوم — بلادلاین" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>شلوارک گرگ سفید ۲ — بلادلاین</h3>
+              <h3>leg گرگ سفید ۲ — بلادلاین</h3>
               <div class="meta">JPG · 887×1774 · 57 KB</div>
               <a class="btn-dl" href="assets/bloodline-texture-7.jpg" download="bloodline-texture-7.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1587,9 +1745,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-8.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-8.jpg" alt="تکسچر تاپ مشکی با گرافیک گروه بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تاپ گروه — بلادلاین</h3>
               <div class="meta">JPG · 1080×540 · 34 KB</div>
@@ -1601,11 +1759,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-9.jpg" target="_blank" rel="noopener">
-              <img src="assets/bloodline-texture-9.jpg" alt="تکسچر شلوار با نوشته Samoan Werewolf و ALL GAS NO BRAKES و سر گرگ — بلادلاین" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/bloodline-texture-9.jpg" alt="تکسچر leg با نوشته Samoan Werewolf و ALL GAS NO BRAKES و سر گرگ — بلادلاین" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>شلوار گرگ ساموآیی — بلادلاین</h3>
+              <h3>leg گرگ ساموآیی — بلادلاین</h3>
               <div class="meta">JPG · 2048×2048 · 191 KB</div>
               <a class="btn-dl" href="assets/bloodline-texture-9.jpg" download="bloodline-texture-9.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1615,9 +1773,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-10.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-10.jpg" alt="تکسچر تاپ مشکی با گرافیک بلادلاین و تاتو قبیله‌ای" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تاپ گروه و تاتو — بلادلاین</h3>
               <div class="meta">JPG · 1441×720 · 62 KB</div>
@@ -1629,9 +1787,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-11.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-11.jpg" alt="تکسچر تاپ مشکی با گرافیک گروه بلادلاین و تاتو قبیله‌ای" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تاپ گروه ۲ — بلادلاین</h3>
               <div class="meta">JPG · 1441×720 · 54 KB</div>
@@ -1643,11 +1801,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-12.jpg" target="_blank" rel="noopener">
-              <img src="assets/bloodline-texture-12.jpg" alt="تکسچر پوست بدن با تاتو قبیله‌ای و درخت نخل — بلادلاین" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/bloodline-texture-12.jpg" alt="تکسچر body با تاتو قبیله‌ای و درخت نخل — بلادلاین" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>پوست و تاتو نخل — بلادلاین</h3>
+              <h3>body و تاتو نخل — بلادلاین</h3>
               <div class="meta">JPG · 1365×682 · 82 KB</div>
               <a class="btn-dl" href="assets/bloodline-texture-12.jpg" download="bloodline-texture-12.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1657,11 +1815,11 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-13.jpg" target="_blank" rel="noopener">
-              <img src="assets/bloodline-texture-13.jpg" alt="تکسچر پوست بدن با تاتو قبیله‌ای سینه و شانه — بلادلاین" loading="lazy" />
-            </a>
+            <div class="thumb">
+              <img src="assets/bloodline-texture-13.jpg" alt="تکسچر body با تاتو قبیله‌ای chest و shoulder — بلادلاین" loading="lazy" />
+            </div>
             <div class="tex-info">
-              <h3>پوست و تاتو سینه — بلادلاین</h3>
+              <h3>body و تاتو chest — بلادلاین</h3>
               <div class="meta">JPG · 1365×682 · 68 KB</div>
               <a class="btn-dl" href="assets/bloodline-texture-13.jpg" download="bloodline-texture-13.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1671,9 +1829,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-14.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-14.jpg" alt="تکسچر کفش مشکی — بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>کفش — بلادلاین</h3>
               <div class="meta">JPG · 720×723 · 15 KB</div>
@@ -1685,9 +1843,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-15.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-15.jpg" alt="تکسچر جلیقه راه‌راه مشکی با شماره ۱ قرمز و USO — بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>جلیقه USO — بلادلاین</h3>
               <div class="meta">JPG · 1441×720 · 121 KB</div>
@@ -1699,9 +1857,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-16.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-16.jpg" alt="تکسچر جلیقه راه‌راه مشکی با صلیب طلایی — بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>جلیقه صلیب طلایی — بلادلاین</h3>
               <div class="meta">JPG · 1254×1254 · 235 KB</div>
@@ -1713,9 +1871,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-17.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-17.jpg" alt="تکسچر تاپ راه‌راه مشکی با تاتو قبیله‌ای — بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تاپ راه‌راه — بلادلاین</h3>
               <div class="meta">JPG · 1441×720 · 102 KB</div>
@@ -1727,9 +1885,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-18.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-18.jpg" alt="تکسچر راه‌راه با نخل و لوگوی yeet طلایی — بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>راه‌راه نخل و yeet — بلادلاین</h3>
               <div class="meta">JPG · 1080×1080 · 144 KB</div>
@@ -1741,9 +1899,9 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-19.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-19.jpg" alt="تکسچر کت مشکی با زنجیر طلا و تیشرت بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>کت و زنجیر طلا — بلادلاین</h3>
               <div class="meta">JPG · 1774×887 · 57 KB</div>
@@ -1755,13 +1913,133 @@
           </article>
 
           <article class="tex-card reveal">
-            <a class="thumb" href="assets/bloodline-texture-20.jpg" target="_blank" rel="noopener">
+            <div class="thumb">
               <img src="assets/bloodline-texture-20.jpg" alt="تکسچر تیشرت مشکی ساده — بلادلاین" loading="lazy" />
-            </a>
+            </div>
             <div class="tex-info">
               <h3>تیشرت مشکی — بلادلاین</h3>
               <div class="meta">JPG · 887×1774 · 25 KB</div>
               <a class="btn-dl" href="assets/bloodline-texture-20.jpg" download="bloodline-texture-20.jpg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                دانلود تکسچر
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <h2 class="tex-set-title reveal">پک تکسچر سی ام پانک — ورژن سروایور سریز</h2>
+
+        <div class="tex-grid">
+          <article class="tex-card reveal">
+            <div class="thumb">
+              <img src="assets/cm-punk-survivor-series-texture-1.jpg" alt="تکسچر legs شلوارک سفید با نوشته‌ی عمودی USA — سی ام پانک — ورژن سروایور سریز" loading="lazy" />
+            </div>
+            <div class="tex-info">
+              <h3>legs USA — سی ام پانک</h3>
+              <div class="meta">JPG · 960×1920 · 106 KB</div>
+              <a class="btn-dl" href="assets/cm-punk-survivor-series-texture-1.jpg" download="cm-punk-survivor-series-texture-1.jpg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                دانلود تکسچر
+              </a>
+            </div>
+          </article>
+
+          <article class="tex-card reveal">
+            <div class="thumb">
+              <img src="assets/cm-punk-survivor-series-texture-2.jpg" alt="تکسچر mask پرچم آمریکا — سی ام پانک — ورژن سروایور سریز" loading="lazy" />
+            </div>
+            <div class="tex-info">
+              <h3>mask پرچم آمریکا — سی ام پانک</h3>
+              <div class="meta">JPG · 1254×1254 · 189 KB</div>
+              <a class="btn-dl" href="assets/cm-punk-survivor-series-texture-2.jpg" download="cm-punk-survivor-series-texture-2.jpg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                دانلود تکسچر
+              </a>
+            </div>
+          </article>
+
+          <article class="tex-card reveal">
+            <div class="thumb">
+              <img src="assets/cm-punk-survivor-series-texture-3.jpg" alt="تکسچر body راه‌راه قرمز و سفید با ستاره و جمجمه — سی ام پانک — ورژن سروایور سریز" loading="lazy" />
+            </div>
+            <div class="tex-info">
+              <h3>body راه‌راه — سی ام پانک</h3>
+              <div class="meta">JPG · 1254×1254 · 152 KB</div>
+              <a class="btn-dl" href="assets/cm-punk-survivor-series-texture-3.jpg" download="cm-punk-survivor-series-texture-3.jpg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                دانلود تکسچر
+              </a>
+            </div>
+          </article>
+
+          <article class="tex-card reveal">
+            <div class="thumb">
+              <img src="assets/cm-punk-survivor-series-texture-4.jpg" alt="تکسچر body ژاکت سفید با نوشته‌ی CM PUNK و CAPTAIN AMERICA — سی ام پانک — ورژن سروایور سریز" loading="lazy" />
+            </div>
+            <div class="tex-info">
+              <h3>body ژاکت — سی ام پانک</h3>
+              <div class="meta">JPG · 1920×960 · 113 KB</div>
+              <a class="btn-dl" href="assets/cm-punk-survivor-series-texture-4.jpg" download="cm-punk-survivor-series-texture-4.jpg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                دانلود تکسچر
+              </a>
+            </div>
+          </article>
+
+          <article class="tex-card reveal">
+            <div class="thumb">
+              <img src="assets/cm-punk-survivor-series-texture-5.jpg" alt="تکسچر legs شلوارک سفید با چهار ستاره‌ی آبی — سی ام پانک — ورژن سروایور سریز" loading="lazy" />
+            </div>
+            <div class="tex-info">
+              <h3>legs ستاره‌ها — سی ام پانک</h3>
+              <div class="meta">JPG · 960×1920 · 75 KB</div>
+              <a class="btn-dl" href="assets/cm-punk-survivor-series-texture-5.jpg" download="cm-punk-survivor-series-texture-5.jpg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                دانلود تکسچر
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <h2 class="tex-set-title reveal">پک تکسچر ست رالینز — ورژن سروایور سریز</h2>
+
+        <div class="tex-grid">
+          <article class="tex-card reveal">
+            <div class="thumb">
+              <img src="assets/seth-rollins-survivor-series-texture-1.jpg" alt="تکسچر arm رعد و برق آبی — ست رالینز — ورژن سروایور سریز" loading="lazy" />
+            </div>
+            <div class="tex-info">
+              <h3>arm رعد و برق — ست رالینز</h3>
+              <div class="meta">JPG · 887×1774 · 207 KB</div>
+              <a class="btn-dl" href="assets/seth-rollins-survivor-series-texture-1.jpg" download="seth-rollins-survivor-series-texture-1.jpg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                دانلود تکسچر
+              </a>
+            </div>
+          </article>
+
+          <article class="tex-card reveal">
+            <div class="thumb">
+              <img src="assets/seth-rollins-survivor-series-texture-2.jpg" alt="تکسچر legs هندسی آبی با کمر سفید — ست رالینز — ورژن سروایور سریز" loading="lazy" />
+            </div>
+            <div class="tex-info">
+              <h3>legs هندسی — ست رالینز</h3>
+              <div class="meta">JPG · 1243×1265 · 117 KB</div>
+              <a class="btn-dl" href="assets/seth-rollins-survivor-series-texture-2.jpg" download="seth-rollins-survivor-series-texture-2.jpg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                دانلود تکسچر
+              </a>
+            </div>
+          </article>
+
+          <article class="tex-card reveal">
+            <div class="thumb">
+              <img src="assets/seth-rollins-survivor-series-texture-3.jpg" alt="تکسچر body ژاکت آبی باز — ست رالینز — ورژن سروایور سریز" loading="lazy" />
+            </div>
+            <div class="tex-info">
+              <h3>body ژاکت — ست رالینز</h3>
+              <div class="meta">JPG · 1920×1050 · 207 KB</div>
+              <a class="btn-dl" href="assets/seth-rollins-survivor-series-texture-3.jpg" download="seth-rollins-survivor-series-texture-3.jpg">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
                 دانلود تکسچر
               </a>
@@ -2004,6 +2282,7 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
         <nav class="foot-links">
           <a href="#news">اخبار یونیورس</a>
           <a href="#results">نتایج رویداد ها</a>
+          <a href="#archive">آرشیو شوها</a>
           <a href="#rate">نمره به سامراسلم</a>
           <a href="#next-event">رویداد بعدی — الیمینیشن چمبر</a>
           <a href="#champions">قهرمانای فعلی</a>
@@ -2021,14 +2300,19 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
         if (track) track.innerHTML += track.innerHTML;
       })();
 
-      // Five views in one page: home, the news page opened via #news,
-      // the event results page opened via #results, the textures page
-      // opened via #textures, and the Asset Loader guide opened via
+      // Views in one page: home, the news page opened via #news,
+      // the event results page opened via #results, the show archive
+      // opened via #archive (with its Raw page at #archive-raw and its
+      // SmackDown page at #archive-smackdown), the textures page opened
+      // via #textures, and the Asset Loader guide opened via
       // #asset-loader.
       (function () {
         var home = document.getElementById('view-home');
         var news = document.getElementById('view-news');
         var results = document.getElementById('view-results');
+        var archive = document.getElementById('view-archive');
+        var archiveRaw = document.getElementById('view-archive-raw');
+        var archiveSd = document.getElementById('view-archive-smackdown');
         var tex = document.getElementById('view-textures');
         var guide = document.getElementById('view-guide');
         var hero = document.getElementById('top');
@@ -2036,12 +2320,15 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
         if (!home || !tex) return;
         function route() {
           var hash = location.hash;
-          var sub = hash === '#textures' ? tex : (hash === '#asset-loader' ? guide : (hash === '#results' ? results : (hash === '#news' ? news : null)));
+          var sub = hash === '#textures' ? tex : (hash === '#asset-loader' ? guide : (hash === '#results' ? results : (hash === '#news' ? news : (hash === '#archive' ? archive : (hash === '#archive-raw' ? archiveRaw : (hash === '#archive-smackdown' ? archiveSd : null))))));
           home.hidden = !!sub;
           tex.hidden = sub !== tex;
           if (guide) guide.hidden = sub !== guide;
           if (results) results.hidden = sub !== results;
           if (news) news.hidden = sub !== news;
+          if (archive) archive.hidden = sub !== archive;
+          if (archiveRaw) archiveRaw.hidden = sub !== archiveRaw;
+          if (archiveSd) archiveSd.hidden = sub !== archiveSd;
           if (hero) hero.hidden = !!sub;
           if (ticker) ticker.hidden = !!sub;
           if (hash === '#textures') {
@@ -2055,6 +2342,15 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
             window.scrollTo(0, 0);
           } else if (hash === '#news') {
             document.title = 'اخبار یونیورس — WR3D Universe';
+            window.scrollTo(0, 0);
+          } else if (hash === '#archive') {
+            document.title = 'آرشیو شوها — WR3D Universe';
+            window.scrollTo(0, 0);
+          } else if (hash === '#archive-raw') {
+            document.title = 'آرشیو راو — WR3D Universe';
+            window.scrollTo(0, 0);
+          } else if (hash === '#archive-smackdown') {
+            document.title = 'آرشیو اسمکداون — WR3D Universe';
             window.scrollTo(0, 0);
           } else {
             document.title = 'WR3D Universe';
