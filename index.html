@@ -315,6 +315,8 @@
       .event-pick[data-event="night-of-champions"] .pick-cta { background: var(--gold); color: #141005; }
       .pick-hint { color: var(--muted-2); font-size: 14.5px; text-align: center; margin: 20px 0 0; }
       .event-page { margin-top: 38px; scroll-margin-top: 84px; }
+      /* rating poll sits at the very end of the SummerSlam results page */
+      .event-page #rate { padding: 46px 0 6px; scroll-margin-top: 84px; }
 
       /* ---------- show archive ---------- */
       a.event-pick { text-decoration: none; }
@@ -467,6 +469,14 @@
       .count-label { margin-top: 4px; font-size: 13.5px; font-weight: 700; color: #ff9aa4; }
       .count-caption { margin: 22px 0 0; font-size: clamp(16px, 3vw, 19px); font-weight: 700; color: var(--text); }
       .count-caption .en { font-weight: 800; letter-spacing: 0.02em; }
+      /* green Legacy 2 download button in the hero CTA row, next to the
+         Rubika / Asset Loader / results buttons */
+      .btn-dl-green {
+        background: #1d9e4b; color: #fff;
+        box-shadow: 0 10px 30px rgba(29, 158, 75, .35);
+        border: 1px solid #2fbf63;
+      }
+      .btn-dl-green:hover { background: #23b757; }
 
       /* ---------- champions ---------- */
       .champs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
@@ -789,12 +799,13 @@
         <nav class="nav">
           <a href="#news">اخبار</a>
           <a href="#results">نتایج رویداد ها</a>
+          <a href="#legacy2">دانلود Legacy 2</a>
+          <a href="#asset-loader">آموزش Asset Loader</a>
           <a href="#archive">آرشیو شوها</a>
           <a href="#rate">نمره به رویداد</a>
           <a href="#next-event">رویداد بعدی</a>
           <a href="#champions">قهرمانا</a>
           <a href="#textures">دانلود تکسچر</a>
-          <a href="#asset-loader">آموزش Asset Loader</a>
           <a href="#about">درباره</a>
         </nav>
         <a class="btn-rubika" href="https://rubika.ir/wr3duniverse" target="_blank" rel="noopener">
@@ -821,6 +832,10 @@
             یاد بگیر با Asset Loader کار کنی
           </a>
           <a class="btn btn-ghost" href="#results">نتایج رویداد ها</a>
+          <a class="btn btn-dl-green" href="#legacy2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            دانلود <span class="en" dir="ltr">WRESTLING EMPIRE LEGACY 2</span>
+          </a>
         </div>
       </div>
     </div>
@@ -851,27 +866,6 @@
         </a>
       </div>
 
-      <!-- ======= LEGACY 2 COUNTDOWN ======= -->
-      <section id="legacy2-countdown">
-        <div class="sec-head">
-          <div>
-            <div class="kick">Legacy 2 Countdown</div>
-            <h2>شمارش معکوس</h2>
-          </div>
-        </div>
-
-        <div class="count-card">
-          <p class="count-date">کی میاد؟ <b>۲۴ آذر ۱۴۰۵</b> — ساعت <b>۳ ظهر</b> به وقت تهران <span class="en" dir="ltr">(15 December 2026)</span></p>
-          <div class="count-grid" role="timer" aria-label="چقدر مونده تا Wrestling Empire Legacy 2 بیاد">
-            <div class="count-cell"><div class="count-num" id="cdDays">۰۰</div><div class="count-label">روز</div></div>
-            <div class="count-cell"><div class="count-num" id="cdHours">۰۰</div><div class="count-label">ساعت</div></div>
-            <div class="count-cell"><div class="count-num" id="cdMinutes">۰۰</div><div class="count-label">دقیقه</div></div>
-            <div class="count-cell"><div class="count-num" id="cdSeconds">۰۰</div><div class="count-label">ثانیه</div></div>
-          </div>
-          <p class="count-caption" id="cdCaption">تا اومدن <span class="en" dir="ltr">Wrestling Empire Legacy 2</span></p>
-        </div>
-      </section>
-
       <!-- ======= NEWS CTA (opens the separate news page via #news) ======= -->
       <div class="tex-cta">
         <div>
@@ -899,61 +893,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
         </a>
       </div>
-
-      <!-- ======= RATE THE EVENT ======= -->
-      <section id="rate">
-        <div class="sec-head reveal">
-          <div>
-            <div class="kick">Rate The Event</div>
-            <h2>به سامراسلم نمره بده</h2>
-          </div>
-          <p class="side">سامراسلم دو شبه چطور بود؟ از یه ستاره تا پنج ستاره انتخاب کن و دکمه‌ی «ثبت نمره» رو بزن تا رأیت ثبت بشه — میانگین و تعداد نمره‌ها هم همین‌جا نشون داده می‌شه.</p>
-        </div>
-
-        <div class="rate-card reveal">
-          <div>
-            <div class="rate-avg">
-              <div class="rate-avg-num"><span id="rateAvgNum">—</span><small> / ۵</small></div>
-              <div>
-                <div class="avg-stars" dir="ltr" aria-hidden="true">
-                  <div class="avg-row avg-row-bg">
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  </div>
-                  <div class="avg-row avg-row-fg" id="avgStarsFg">
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  </div>
-                </div>
-                <div class="rate-avg-note" id="rateAvgNote">هنوز کسی نمره نداده — تو اولین نفر باش!</div>
-              </div>
-            </div>
-
-            <div class="rate-vote">
-              <div class="rate-vote-title">نمره‌ی تو به سامراسلم:</div>
-              <div class="stars-input" id="starsInput" dir="ltr" role="radiogroup" aria-label="نمره از یه ستاره تا پنج ستاره">
-                <button type="button" class="star-btn" data-value="1" role="radio" aria-checked="false" aria-label="یه ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-                <button type="button" class="star-btn" data-value="2" role="radio" aria-checked="false" aria-label="دو ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-                <button type="button" class="star-btn" data-value="3" role="radio" aria-checked="false" aria-label="سه ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-                <button type="button" class="star-btn" data-value="4" role="radio" aria-checked="false" aria-label="چهار ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-                <button type="button" class="star-btn" data-value="5" role="radio" aria-checked="false" aria-label="پنج ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-              </div>
-              <div class="rate-actions">
-                <button type="button" class="btn-submit" id="rateSubmit" disabled>ثبت نمره</button>
-              </div>
-              <div class="rate-msg" id="rateMsg" aria-live="polite">اول ستاره‌ها رو انتخاب کن، بعد دکمه‌ی «ثبت نمره» رو بزن تا رأیت ثبت بشه.</div>
-            </div>
-          </div>
-
-          <div class="rate-dist" id="rateDist" aria-label="نمره‌هایی که ثبت شدن چطور پخش شدن"></div>
-        </div>
-      </section>
 
       <!-- ======= NEXT EVENT ======= -->
       <section id="next-event">
@@ -1130,6 +1069,39 @@
               عضو کانال روبیکا شو
             </a>
           </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======= LEGACY 2 DOWNLOAD PAGE (separate view, opened via #legacy2 — the green hero button) ======= -->
+    <main class="wrap" id="view-legacy2" hidden>
+      <section class="tex-page" id="legacy2Page">
+        <div class="page-head">
+          <a class="back-link" href="#top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            برگرد صفحه‌ی اصلی
+          </a>
+          <div class="kick">Legacy 2 Download</div>
+          <h1>دانلود <span class="en" dir="ltr">Wrestling Empire Legacy 2</span></h1>
+          <p>این‌قدر مونده تا بازی بیاد:</p>
+        </div>
+
+        <div class="count-card" id="legacy2">
+          <p class="count-date">کی میاد؟ <b>۲۴ آذر ۱۴۰۵</b> — ساعت <b>۳ ظهر</b> به وقت تهران <span class="en" dir="ltr">(15 December 2026)</span></p>
+          <div class="count-grid" role="timer" aria-label="چقدر مونده تا Wrestling Empire Legacy 2 بیاد">
+            <div class="count-cell"><div class="count-num" id="cdDays">۰۰</div><div class="count-label">روز</div></div>
+            <div class="count-cell"><div class="count-num" id="cdHours">۰۰</div><div class="count-label">ساعت</div></div>
+            <div class="count-cell"><div class="count-num" id="cdMinutes">۰۰</div><div class="count-label">دقیقه</div></div>
+            <div class="count-cell"><div class="count-num" id="cdSeconds">۰۰</div><div class="count-label">ثانیه</div></div>
+          </div>
+          <p class="count-caption" id="cdCaption">تا اومدن <span class="en" dir="ltr">Wrestling Empire Legacy 2</span></p>
+        </div>
+
+        <div class="back-row">
+          <a class="back-link" href="#top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            برگرد صفحه‌ی اصلی
+          </a>
         </div>
       </section>
     </main>
@@ -1313,6 +1285,61 @@
           <p>قراره جنگ برای الیمینیشن چمبر شروع بشه — منتظر راو و اسمکداون باشین.</p>
         </div>
       </div>
+
+      <!-- ======= RATE THE EVENT ======= -->
+      <section id="rate">
+        <div class="sec-head reveal">
+          <div>
+            <div class="kick">Rate The Event</div>
+            <h2>به سامراسلم نمره بده</h2>
+          </div>
+          <p class="side">سامراسلم دو شبه چطور بود؟ از یه ستاره تا پنج ستاره انتخاب کن و دکمه‌ی «ثبت نمره» رو بزن تا رأیت ثبت بشه — میانگین و تعداد نمره‌ها هم همین‌جا نشون داده می‌شه.</p>
+        </div>
+
+        <div class="rate-card reveal">
+          <div>
+            <div class="rate-avg">
+              <div class="rate-avg-num"><span id="rateAvgNum">—</span><small> / ۵</small></div>
+              <div>
+                <div class="avg-stars" dir="ltr" aria-hidden="true">
+                  <div class="avg-row avg-row-bg">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                  <div class="avg-row avg-row-fg" id="avgStarsFg">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                </div>
+                <div class="rate-avg-note" id="rateAvgNote">هنوز کسی نمره نداده — تو اولین نفر باش!</div>
+              </div>
+            </div>
+
+            <div class="rate-vote">
+              <div class="rate-vote-title">نمره‌ی تو به سامراسلم:</div>
+              <div class="stars-input" id="starsInput" dir="ltr" role="radiogroup" aria-label="نمره از یه ستاره تا پنج ستاره">
+                <button type="button" class="star-btn" data-value="1" role="radio" aria-checked="false" aria-label="یه ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                <button type="button" class="star-btn" data-value="2" role="radio" aria-checked="false" aria-label="دو ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                <button type="button" class="star-btn" data-value="3" role="radio" aria-checked="false" aria-label="سه ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                <button type="button" class="star-btn" data-value="4" role="radio" aria-checked="false" aria-label="چهار ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                <button type="button" class="star-btn" data-value="5" role="radio" aria-checked="false" aria-label="پنج ستاره"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+              </div>
+              <div class="rate-actions">
+                <button type="button" class="btn-submit" id="rateSubmit" disabled>ثبت نمره</button>
+              </div>
+              <div class="rate-msg" id="rateMsg" aria-live="polite">اول ستاره‌ها رو انتخاب کن، بعد دکمه‌ی «ثبت نمره» رو بزن تا رأیت ثبت بشه.</div>
+            </div>
+          </div>
+
+          <div class="rate-dist" id="rateDist" aria-label="نمره‌هایی که ثبت شدن چطور پخش شدن"></div>
+        </div>
+      </section>
         </div>
 
         <div class="event-page" id="event-night-of-champions" hidden>
@@ -2296,12 +2323,13 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
         <nav class="foot-links">
           <a href="#news">اخبار یونیورس</a>
           <a href="#results">نتایج رویداد ها</a>
+          <a href="#legacy2">دانلود Wrestling Empire Legacy 2</a>
+          <a href="#asset-loader">یاد بگیر با Asset Loader کار کنی</a>
           <a href="#archive">آرشیو شوها</a>
           <a href="#rate">نمره به سامراسلم</a>
           <a href="#next-event">رویداد بعدی — الیمینیشن چمبر</a>
           <a href="#champions">قهرمانای فعلی</a>
           <a href="#textures">دانلود تکسچر</a>
-          <a href="#asset-loader">یاد بگیر با Asset Loader کار کنی</a>
           <a href="https://rubika.ir/wr3duniverse" target="_blank" rel="noopener">کانال روبیکا — @wr3duniverse</a>
         </nav>
       </div>
@@ -2314,14 +2342,16 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
         if (track) track.innerHTML += track.innerHTML;
       })();
 
-      // Views in one page: home, the news page opened via #news,
-      // the event results page opened via #results, the show archive
+      // Views in one page: home, the Legacy 2 download page (timer
+      // only) opened via #legacy2, the news page opened via #news, the event
+      // results page opened via #results, the show archive
       // opened via #archive (with its Raw page at #archive-raw and its
       // SmackDown page at #archive-smackdown), the textures page opened
       // via #textures, and the Asset Loader guide opened via
       // #asset-loader.
       (function () {
         var home = document.getElementById('view-home');
+        var legacy2 = document.getElementById('view-legacy2');
         var news = document.getElementById('view-news');
         var results = document.getElementById('view-results');
         var archive = document.getElementById('view-archive');
@@ -2334,8 +2364,9 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
         if (!home || !tex) return;
         function route() {
           var hash = location.hash;
-          var sub = hash === '#textures' ? tex : (hash === '#asset-loader' ? guide : (hash === '#results' ? results : (hash === '#news' ? news : (hash === '#archive' ? archive : (hash === '#archive-raw' ? archiveRaw : (hash === '#archive-smackdown' ? archiveSd : null))))));
+          var sub = hash === '#textures' ? tex : (hash === '#asset-loader' ? guide : ((hash === '#results' || hash === '#rate') ? results : (hash === '#legacy2' ? legacy2 : (hash === '#news' ? news : (hash === '#archive' ? archive : (hash === '#archive-raw' ? archiveRaw : (hash === '#archive-smackdown' ? archiveSd : null)))))));
           home.hidden = !!sub;
+          if (legacy2) legacy2.hidden = sub !== legacy2;
           tex.hidden = sub !== tex;
           if (guide) guide.hidden = sub !== guide;
           if (results) results.hidden = sub !== results;
@@ -2345,7 +2376,10 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
           if (archiveSd) archiveSd.hidden = sub !== archiveSd;
           if (hero) hero.hidden = !!sub;
           if (ticker) ticker.hidden = !!sub;
-          if (hash === '#textures') {
+          if (hash === '#legacy2') {
+            document.title = 'دانلود Wrestling Empire Legacy 2 — WR3D Universe';
+            window.scrollTo(0, 0);
+          } else if (hash === '#textures') {
             document.title = 'دانلود تکسچر — WR3D Universe';
             window.scrollTo(0, 0);
           } else if (hash === '#asset-loader') {
@@ -2354,6 +2388,23 @@ WrestlingEmpireMods\Apron\apron_logo27.png</div>
           } else if (hash === '#results') {
             document.title = 'نتایج رویداد ها — WR3D Universe';
             window.scrollTo(0, 0);
+          } else if (hash === '#rate') {
+            // The rating poll now lives at the end of the SummerSlam
+            // results page: open that event page and scroll down to it.
+            document.title = 'نمره به سامراسلم — WR3D Universe';
+            var ssPage = document.getElementById('event-summerslam');
+            var nocPage = document.getElementById('event-night-of-champions');
+            if (nocPage) nocPage.hidden = true;
+            if (ssPage) ssPage.hidden = false;
+            var hintEl = document.getElementById('pickHint');
+            if (hintEl) hintEl.hidden = true;
+            Array.prototype.slice.call(document.querySelectorAll('.event-pick')).forEach(function (b) {
+              var on = b.getAttribute('data-event') === 'summerslam';
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-expanded', on ? 'true' : 'false');
+            });
+            var rateEl = document.getElementById('rate');
+            if (rateEl) setTimeout(function () { rateEl.scrollIntoView(); }, 60);
           } else if (hash === '#news') {
             document.title = 'اخبار یونیورس — WR3D Universe';
             window.scrollTo(0, 0);
